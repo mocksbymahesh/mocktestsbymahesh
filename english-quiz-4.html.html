@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFCAT English Full Mixed Practice — Set 4 (50 Questions)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Classic TCS iON / IBPS Palette Button Shapes */
+    .palette-btn {
+      width: 40px;
+      height: 36px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+    .palette-btn:active {
+      transform: scale(0.95);
+    }
+    .palette-btn.current-q {
+      outline: 2px solid #0b4f8c;
+      outline-offset: 2px;
+    }
+
+    /* Palette Status Colors */
+    .status-not-visited {
+      background: #e2e8f0;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+    .status-not-answered {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #b91c1c;
+      border-radius: 6px 6px 14px 14px;
+    }
+    .status-answered {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #15803d;
+      border-radius: 14px 14px 6px 6px;
+    }
+    .status-marked {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #6d28d9;
+      border-radius: 9999px;
+    }
+    .status-answered-marked {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #6d28d9;
+      border-radius: 9999px;
+    }
+    .status-answered-marked::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 11px;
+      height: 11px;
+      background-color: #22c55e;
+      border: 2px solid #ffffff;
+      border-radius: 9999px;
+    }
+
+    /* Option card hover/selected */
+    .option-card {
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .option-card:hover {
+      background-color: #f0f7ff;
+      border-color: #60a5fa;
+    }
+    .option-card.selected {
+      background-color: #e0f2fe;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 1px #0284c7;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-animate {
+      animation: fadeInScale 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP TCS iON / IBPS BLUE HEADER BAR -->
+  <header class="bg-[#0b4f8c] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Test Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center flex-shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base md:text-lg font-bold tracking-tight truncate">
+            AFCAT English Full Mixed Practice — Set 4 (50 Questions)
+          </h1>
+          <div class="flex items-center gap-2 text-[11px] sm:text-xs text-blue-100">
+            <span>Computer-Based Practice</span>
+            <span class="opacity-60">•</span>
+            <span>+3 Correct / -1 Incorrect</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Exact Yellow Credit Badge -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <span class="inline-flex items-center px-2.5 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-amber-300 text-amber-950 border border-amber-400 shadow-sm whitespace-nowrap">
+          Created by Mahesh Kulkarni
+        </span>
+      </div>
+    </div>
+
+    <!-- Sub-header Bar: Untimed badge, quiet elapsed toggle, Instructions, Palette toggle -->
+    <div class="bg-[#e8f0f7] text-slate-800 border-b border-slate-300">
+      <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold text-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            Untimed Practice
+          </span>
+
+          <!-- Quiet toggleable elapsed counter -->
+          <div class="inline-flex items-center gap-1.5 bg-white border border-slate-300 rounded-full px-2.5 py-0.5 text-xs text-slate-600">
+            <span id="elapsed-display" class="font-mono font-medium">Elapsed: 00:00</span>
+            <button
+              id="toggle-elapsed-btn"
+              type="button"
+              onclick="toggleElapsed()"
+              class="text-[11px] font-semibold text-[#0b4f8c] hover:underline focus:outline-none ml-1"
+              title="Show or hide quiet elapsed time counter"
+            >
+              Hide
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- i Instructions button -->
+          <button
+            type="button"
+            onclick="openInstructionsModal()"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white hover:bg-blue-50 text-[#0b4f8c] border border-blue-200 font-semibold text-xs sm:text-sm transition"
+          >
+            <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#0b4f8c] text-white text-[11px] font-bold leading-none">i</span>
+            Instructions
+          </button>
+
+          <!-- Hide/Show Palette toggle button -->
+          <button
+            id="toggle-palette-btn"
+            type="button"
+            onclick="togglePalette()"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0b4f8c] hover:bg-[#083d6e] text-white font-semibold text-xs sm:text-sm transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <span id="toggle-palette-text">Hide Palette</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Section / Category Tabs -->
+    <div id="section-tabs-bar" class="bg-white border-b border-slate-300 overflow-x-auto">
+      <div class="max-w-[1600px] mx-auto px-3 sm:px-5 flex items-center gap-1.5 py-1.5 min-w-max">
+        <button type="button" data-start="0" data-end="9" onclick="jumpToSection(0)" class="sec-tab px-3 py-1.5 rounded-md text-xs font-semibold transition">Vocabulary (Q1–Q10)</button>
+        <button type="button" data-start="10" data-end="19" onclick="jumpToSection(10)" class="sec-tab px-3 py-1.5 rounded-md text-xs font-semibold transition">One-Word &amp; Idioms (Q11–Q20)</button>
+        <button type="button" data-start="20" data-end="29" onclick="jumpToSection(20)" class="sec-tab px-3 py-1.5 rounded-md text-xs font-semibold transition">Grammar &amp; Error Spotting (Q21–Q30)</button>
+        <button type="button" data-start="30" data-end="39" onclick="jumpToSection(30)" class="sec-tab px-3 py-1.5 rounded-md text-xs font-semibold transition">PQRS &amp; Transformation (Q31–Q40)</button>
+        <button type="button" data-start="40" data-end="49" onclick="jumpToSection(40)" class="sec-tab px-3 py-1.5 rounded-md text-xs font-semibold transition">Cloze &amp; RC (Q41–Q50)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CBT TEST VIEW -->
+  <main id="test-view" class="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto relative">
+
+    <!-- LEFT / CENTER QUESTION AREA -->
+    <section class="flex-1 flex flex-col bg-white lg:border-r border-slate-300 min-w-0">
+      <!-- Question Header Strip -->
+      <div class="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h2 id="question-number-label" class="text-base sm:text-lg font-bold text-slate-900">
+            Question No. 1
+          </h2>
+          <span id="question-category-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-[#0b4f8c] border border-blue-200">
+            Vocabulary
+          </span>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold">
+          <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">+3 Marks</span>
+          <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">-1 Negative</span>
+        </div>
+      </div>
+
+      <!-- Question Body, Optional Context Passage Box & Options -->
+      <div class="flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto">
+        <!-- Context Box (Cloze / RC Passages) -->
+        <div id="passage-container" class="hidden mb-5 p-4 sm:p-5 rounded-lg bg-blue-50/70 border border-blue-200 border-l-4 border-l-[#0b4f8c] max-w-4xl">
+          <div id="passage-title" class="text-xs font-bold uppercase tracking-wider text-[#0b4f8c] mb-1.5">Passage</div>
+          <p id="passage-text" class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line"></p>
+        </div>
+
+        <p id="question-text" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed whitespace-pre-line mb-6 max-w-4xl"></p>
+        <div id="options-container" class="space-y-3 max-w-3xl"></div>
+      </div>
+
+      <!-- BOTTOM ACTION BAR -->
+      <div class="px-3 sm:px-6 py-3 bg-slate-100 border-t border-slate-300 flex flex-wrap items-center justify-between gap-2 sticky bottom-0 z-10">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="markForReviewAndNext()"
+            class="px-3 sm:px-4 py-2 rounded-md text-xs sm:text-sm font-semibold bg-white hover:bg-purple-50 text-purple-800 border border-purple-300 shadow-sm transition active:scale-[0.98]"
+          >
+            Mark for Review &amp; Next
+          </button>
+          <button
+            type="button"
+            onclick="clearResponse()"
+            class="px-3 sm:px-4 py-2 rounded-md text-xs sm:text-sm font-semibold bg-white hover:bg-slate-200 text-slate-700 border border-slate-300 shadow-sm transition active:scale-[0.98]"
+          >
+            Clear Response
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="prev-btn"
+            type="button"
+            onclick="goPrevious()"
+            class="px-3 sm:px-4 py-2 rounded-md text-xs sm:text-sm font-semibold bg-white hover:bg-slate-200 text-slate-700 border border-slate-300 shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.98]"
+          >
+            Previous
+          </button>
+          <button
+            id="save-next-btn"
+            type="button"
+            onclick="saveAndNext()"
+            class="px-4 sm:px-6 py-2 rounded-md text-xs sm:text-sm font-semibold bg-[#0b4f8c] hover:bg-[#083d6e] text-white border border-[#083d6e] shadow-sm transition active:scale-[0.98]"
+          >
+            Save &amp; Next
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT SIDEBAR: QUESTION PALETTE -->
+    <aside
+      id="palette-sidebar"
+      class="w-full lg:w-[320px] xl:w-[340px] bg-[#f8fafc] flex flex-col border-t lg:border-t-0 border-slate-300 flex-shrink-0"
+    >
+      <div class="p-3 bg-[#dbeafe] border-b border-blue-200 flex items-center justify-between">
+        <span class="text-xs sm:text-sm font-bold text-[#0b4f8c]">Question Palette (1–50)</span>
+        <span class="text-[11px] font-semibold text-blue-900 bg-white/80 px-2 py-0.5 rounded border border-blue-200">
+          Set 4
+        </span>
+      </div>
+
+      <!-- Compact Live Counts & Legend -->
+      <div class="p-3 bg-white border-b border-slate-200 grid grid-cols-2 gap-x-2 gap-y-2 text-[11px] sm:text-xs">
+        <div class="flex items-center gap-2">
+          <span id="count-answered" class="w-6 h-6 rounded-t-lg rounded-b-sm bg-[#16a34a] text-white font-bold flex items-center justify-center text-[11px]">0</span>
+          <span class="text-slate-700 font-medium">Answered</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="count-not-answered" class="w-6 h-6 rounded-b-lg rounded-t-sm bg-[#dc2626] text-white font-bold flex items-center justify-center text-[11px]">1</span>
+          <span class="text-slate-700 font-medium">Not Answered</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="count-not-visited" class="w-6 h-6 rounded bg-[#e2e8f0] text-slate-700 border border-slate-300 font-bold flex items-center justify-center text-[11px]">49</span>
+          <span class="text-slate-700 font-medium">Not Visited</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="count-marked" class="w-6 h-6 rounded-full bg-[#7c3aed] text-white font-bold flex items-center justify-center text-[11px]">0</span>
+          <span class="text-slate-700 font-medium">Marked</span>
+        </div>
+        <div class="col-span-2 flex items-center gap-2 pt-0.5">
+          <span id="count-answered-marked" class="w-6 h-6 rounded-full bg-[#7c3aed] text-white font-bold flex items-center justify-center text-[11px] relative">
+            0
+            <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-green-500 border border-white rounded-full"></span>
+          </span>
+          <span class="text-slate-700 font-medium leading-tight">Answered &amp; Marked for Review</span>
+        </div>
+      </div>
+
+      <!-- 1–50 Numbered Grid -->
+      <div class="flex-1 p-3 overflow-y-auto max-h-[340px] lg:max-h-none">
+        <div id="palette-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 justify-items-center"></div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="p-3 bg-slate-100 border-t border-slate-300">
+        <button
+          type="button"
+          onclick="openSubmitModal()"
+          class="w-full py-2.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition active:scale-[0.98]"
+        >
+          Submit Test
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- SCORECARD & REVIEW VIEW -->
+  <section id="result-view" class="hidden flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden mb-6">
+      <div class="bg-[#0b4f8c] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold">Test Scorecard &amp; Performance Analysis</h2>
+          <p class="text-xs sm:text-sm text-blue-100">AFCAT English Full Mixed Practice — Set 4 (50 Questions)</p>
+        </div>
+        <button
+          type="button"
+          onclick="retakeTest()"
+          class="px-4 py-2 rounded-lg bg-amber-300 hover:bg-amber-400 text-amber-950 font-bold text-sm shadow transition active:scale-[0.98]"
+        >
+          Retake Test
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6">
+        <!-- Main KPI Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-6">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 text-center">
+            <div class="text-xs font-semibold text-[#0b4f8c] uppercase tracking-wide">Overall Score</div>
+            <div id="res-score" class="text-xl sm:text-2xl font-extrabold text-[#0b4f8c] mt-1">0 / 150</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center">
+            <div class="text-xs font-semibold text-slate-600 uppercase tracking-wide">Attempted</div>
+            <div id="res-attempted" class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1">0</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-center">
+            <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wide">Correct (+3)</div>
+            <div id="res-correct" class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-1">0</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-lg p-3 text-center">
+            <div class="text-xs font-semibold text-rose-700 uppercase tracking-wide">Incorrect (-1)</div>
+            <div id="res-incorrect" class="text-xl sm:text-2xl font-extrabold text-rose-700 mt-1">0</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Unattempted</div>
+            <div id="res-unattempted" class="text-xl sm:text-2xl font-extrabold text-slate-600 mt-1">0</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-center">
+            <div class="text-xs font-semibold text-amber-800 uppercase tracking-wide">Accuracy</div>
+            <div id="res-accuracy" class="text-xl sm:text-2xl font-extrabold text-amber-800 mt-1">0%</div>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-3 text-center col-span-2 sm:col-span-1">
+            <div class="text-xs font-semibold text-indigo-800 uppercase tracking-wide">Time Taken</div>
+            <div id="res-time" class="text-xl sm:text-2xl font-extrabold text-indigo-800 font-mono mt-1">00:00</div>
+          </div>
+        </div>
+
+        <!-- Category-wise Breakdown Table -->
+        <div>
+          <h3 class="text-sm font-bold text-slate-800 mb-3 uppercase tracking-wide">Category-wise Breakdown</h3>
+          <div class="overflow-x-auto border border-slate-200 rounded-lg">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 text-slate-700 text-xs uppercase font-bold border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-2.5">Category</th>
+                  <th class="px-3 py-2.5 text-center">Total</th>
+                  <th class="px-3 py-2.5 text-center text-emerald-700">Correct (+3)</th>
+                  <th class="px-3 py-2.5 text-center text-rose-700">Incorrect (-1)</th>
+                  <th class="px-3 py-2.5 text-center text-slate-500">Unattempted</th>
+                  <th class="px-3 py-2.5 text-center text-[#0b4f8c]">Score</th>
+                </tr>
+              </thead>
+              <tbody id="category-breakdown-body" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question-by-Question Review Section -->
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">Question-by-Question Review</h3>
+        <div class="flex flex-wrap items-center gap-1.5" id="review-filters">
+          <button type="button" data-filter="all" onclick="setReviewFilter('all')" class="filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[#0b4f8c] text-white transition">All (50)</button>
+          <button type="button" data-filter="correct" onclick="setReviewFilter('correct')" class="filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-emerald-700 border border-emerald-300 hover:bg-emerald-50 transition">Correct</button>
+          <button type="button" data-filter="incorrect" onclick="setReviewFilter('incorrect')" class="filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-rose-700 border border-rose-300 hover:bg-rose-50 transition">Incorrect</button>
+          <button type="button" data-filter="unattempted" onclick="setReviewFilter('unattempted')" class="filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">Unattempted</button>
+        </div>
+      </div>
+
+      <div id="review-list" class="divide-y divide-slate-200"></div>
+    </div>
+  </section>
+
+  <!-- INSTRUCTIONS MODAL -->
+  <div id="instructions-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-lg w-full overflow-hidden modal-animate">
+      <div class="bg-[#0b4f8c] text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-white text-[#0b4f8c] text-xs font-extrabold">i</span>
+          Test Instructions
+        </h3>
+        <button type="button" onclick="closeInstructionsModal()" class="text-white/80 hover:text-white text-2xl leading-none font-bold">&times;</button>
+      </div>
+      <div class="p-5 text-sm text-slate-700 space-y-4 max-h-[75vh] overflow-y-auto">
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1.5">Format &amp; AFCAT Marking Scheme</h4>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Total Questions: <strong>50</strong> (Maximum Marks: <strong>150</strong>).</li>
+            <li>Correct Answer: <strong class="text-emerald-700">+3 marks</strong>.</li>
+            <li>Incorrect Answer: <strong class="text-rose-700">-1 mark</strong>.</li>
+            <li>Unattempted Question: <strong>0 marks</strong>.</li>
+            <li>This test is in <strong>Untimed Practice</strong> mode (no countdown timer or auto-submit). You may hide or show the quiet elapsed time counter at the top.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 mb-2">Question Palette Legend</h4>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded bg-[#e2e8f0] border border-slate-300 flex-shrink-0"></span>
+              <span>You have <strong>not visited</strong> the question yet.</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-b-lg rounded-t-sm bg-[#dc2626] flex-shrink-0"></span>
+              <span>You have <strong>not answered</strong> the question.</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-t-lg rounded-b-sm bg-[#16a34a] flex-shrink-0"></span>
+              <span>You have <strong>answered</strong> the question.</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-[#7c3aed] flex-shrink-0"></span>
+              <span>You have <strong>not answered</strong> the question, but marked it for review.</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-[#7c3aed] relative flex-shrink-0">
+                <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+              </span>
+              <span>You have <strong>answered and marked for review</strong>. It will be evaluated on submission.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button type="button" onclick="closeInstructionsModal()" class="px-4 py-2 rounded-md bg-[#0b4f8c] hover:bg-[#083d6e] text-white text-sm font-semibold">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT CONFIRMATION MODAL -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-md w-full overflow-hidden modal-animate">
+      <div class="bg-[#0b4f8c] text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-bold text-base">Confirm Submission</h3>
+        <button type="button" onclick="closeSubmitModal()" class="text-white/80 hover:text-white text-2xl leading-none font-bold">&times;</button>
+      </div>
+      <div class="p-5 text-sm text-slate-700 space-y-4">
+        <p>Are you sure you want to submit the test? Here is your current summary:</p>
+        <div class="grid grid-cols-2 gap-2.5 text-center text-xs">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5">
+            <div class="text-emerald-700 font-semibold">Answered</div>
+            <div id="modal-answered" class="text-xl font-bold text-emerald-800">0</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-lg p-2.5">
+            <div class="text-rose-700 font-semibold">Not Answered</div>
+            <div id="modal-not-answered" class="text-xl font-bold text-rose-800">0</div>
+          </div>
+          <div class="bg-purple-50 border border-purple-200 rounded-lg p-2.5">
+            <div class="text-purple-700 font-semibold">Marked for Review</div>
+            <div id="modal-marked" class="text-xl font-bold text-purple-800">0</div>
+          </div>
+          <div class="bg-slate-100 border border-slate-200 rounded-lg p-2.5">
+            <div class="text-slate-600 font-semibold">Not Visited</div>
+            <div id="modal-not-visited" class="text-xl font-bold text-slate-800">0</div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500">Note: Questions marked as <strong>Answered &amp; Marked for Review</strong> are included in the Answered count and will be evaluated.</p>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeSubmitModal()" class="px-4 py-2 rounded-md bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-sm font-semibold">
+          Continue Test
+        </button>
+        <button type="button" onclick="confirmSubmit()" class="px-4 py-2 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">
+          Yes, Submit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Context Passages for Cloze Test & Reading Comprehension (Q41–Q50)
+    const PASSAGES = {
+      cloze1: {
+        title: "Cloze Passage (for Q41–Q45)",
+        text: "Effective leadership requires more than technical competence; it demands the ability to (41) ______ trust among team members. Leaders who listen actively (42) ______ a culture where employees feel valued and motivated. Conversely, rigid micromanagement tends to (43) ______ creativity and lower morale. In times of uncertainty, clear communication becomes (44) ______ for keeping everyone aligned toward shared (45) ______."
+      },
+      rc1: {
+        title: "Reading Comprehension Passage (for Q46–Q50)",
+        text: "Urban green spaces—such as parks, community gardens, and tree-lined avenues—are often viewed merely as aesthetic luxuries. However, recent environmental studies demonstrate that they serve as vital infrastructure. Tree canopies significantly reduce the 'urban heat island' effect by providing shade and releasing moisture into the air. Moreover, vegetated soil absorbs rainwater, mitigating the risk of flash floods during intense monsoons. Beyond physical climate resilience, access to greenery has been consistently linked to lower stress levels and improved cognitive focus among city residents. As cities expand rapidly, preserving and integrating green corridors is no longer optional; it is essential for sustainable urban living."
+      }
+    };
+
+    // ALL 50 VERIFIED, FRESH, NON-REPEATED QUESTIONS — SET 4
+    const QUESTIONS = [
+      // === SECTION 1: VOCABULARY (Q1–Q10) ===
+      {
+        id: 1,
+        category: "Vocabulary",
+        question: 'Choose the synonym of "Obfuscate".',
+        options: ["Clarify", "Confuse", "Illuminate", "Simplify"],
+        correct: 1,
+        explanation: '"Obfuscate" means to make something obscure, unclear, or unintelligible.'
+      },
+      {
+        id: 2,
+        category: "Vocabulary",
+        question: 'Choose the synonym of "Supercilious".',
+        options: ["Humble", "Arrogant", "Timid", "Generous"],
+        correct: 1,
+        explanation: '"Supercilious" describes behaving as if one is superior to others.'
+      },
+      {
+        id: 3,
+        category: "Vocabulary",
+        question: 'Choose the synonym of "Mellifluous".',
+        options: ["Harsh", "Grating", "Sweet-sounding", "Discordant"],
+        correct: 2,
+        explanation: '"Mellifluous" means sweet or musical and pleasant to hear.'
+      },
+      {
+        id: 4,
+        category: "Vocabulary",
+        question: 'Choose the synonym of "Perfidious".',
+        options: ["Loyal", "Treacherous", "Candid", "Benevolent"],
+        correct: 1,
+        explanation: '"Perfidious" means deceitful and untrustworthy.'
+      },
+      {
+        id: 5,
+        category: "Vocabulary",
+        question: 'Choose the synonym of "Chicanery".',
+        options: ["Honesty", "Trickery", "Bravery", "Simplicity"],
+        correct: 1,
+        explanation: '"Chicanery" refers to the use of deception or trickery to achieve a purpose.'
+      },
+      {
+        id: 6,
+        category: "Vocabulary",
+        question: 'Choose the antonym of "Ephemeral".',
+        options: ["Fleeting", "Transient", "Perpetual", "Brief"],
+        correct: 2,
+        explanation: '"Ephemeral" means lasting for a very short time; "perpetual" means never-ending.'
+      },
+      {
+        id: 7,
+        category: "Vocabulary",
+        question: 'Choose the antonym of "Laconic".',
+        options: ["Terse", "Verbose", "Concise", "Succinct"],
+        correct: 1,
+        explanation: '"Laconic" means using very few words; "verbose" means using more words than needed.'
+      },
+      {
+        id: 8,
+        category: "Vocabulary",
+        question: 'Choose the antonym of "Magnanimous".',
+        options: ["Generous", "Noble", "Petty", "Chivalrous"],
+        correct: 2,
+        explanation: '"Magnanimous" means generous and forgiving; "petty" means small-minded.'
+      },
+      {
+        id: 9,
+        category: "Vocabulary",
+        question: 'Choose the antonym of "Esoteric".',
+        options: ["Obscure", "Cryptic", "Commonplace", "Arcane"],
+        correct: 2,
+        explanation: '"Esoteric" means intended for a small group with specialised knowledge; "commonplace" means widely known or ordinary.'
+      },
+      {
+        id: 10,
+        category: "Vocabulary",
+        question: 'Choose the antonym of "Obdurate".',
+        options: ["Stubborn", "Amenable", "Adamant", "Inflexible"],
+        correct: 1,
+        explanation: '"Obdurate" means stubbornly refusing to change one\'s opinion; "amenable" means open and responsive.'
+      },
+
+      // === SECTION 2: ONE-WORD & IDIOMS (Q11–Q20) ===
+      {
+        id: 11,
+        category: "One-Word & Idioms",
+        question: "One-word substitute: A person who pretends to have more knowledge or skill than they actually possess.",
+        options: ["Philatelist", "Charlatan", "Altruist", "Iconoclast"],
+        correct: 1,
+        explanation: 'A "charlatan" is a fraud who falsely claims special knowledge or skill.'
+      },
+      {
+        id: 12,
+        category: "One-Word & Idioms",
+        question: "One-word substitute: A speech delivered without prior preparation.",
+        options: ["Soliloquy", "Extempore", "Eulogy", "Panegyric"],
+        correct: 1,
+        explanation: '"Extempore" means spoken or done without preparation.'
+      },
+      {
+        id: 13,
+        category: "One-Word & Idioms",
+        question: "One-word substitute: One who attacks or criticises cherished beliefs or institutions.",
+        options: ["Pedant", "Iconoclast", "Stoic", "Hedonist"],
+        correct: 1,
+        explanation: 'An "iconoclast" challenges established beliefs, traditions, or institutions.'
+      },
+      {
+        id: 14,
+        category: "One-Word & Idioms",
+        question: "One-word substitute: Fear of open or crowded public places.",
+        options: ["Claustrophobia", "Agoraphobia", "Xenophobia", "Acrophobia"],
+        correct: 1,
+        explanation: '"Agoraphobia" is the fear of open or public spaces.'
+      },
+      {
+        id: 15,
+        category: "One-Word & Idioms",
+        question: "One-word substitute: A person who is indifferent to pleasure or pain.",
+        options: ["Epicure", "Stoic", "Cynic", "Optimist"],
+        correct: 1,
+        explanation: 'A "stoic" endures pain or hardship without showing feelings or complaining.'
+      },
+      {
+        id: 16,
+        category: "One-Word & Idioms",
+        question: 'Meaning of the idiom "To burn the candle at both ends".',
+        options: [
+          "To waste money recklessly",
+          "To work excessively hard until exhausted",
+          "To start a quarrel unnecessarily",
+          "To celebrate extravagantly"
+        ],
+        correct: 1,
+        explanation: "It means overworking yourself by staying up late and rising early."
+      },
+      {
+        id: 17,
+        category: "One-Word & Idioms",
+        question: 'Meaning of the idiom "To flog a dead horse".',
+        options: [
+          "To cruelty treat animals",
+          "To waste effort on something already decided or hopeless",
+          "To chase an impossible dream",
+          "To revive an old friendship"
+        ],
+        correct: 1,
+        explanation: "It describes continuing to argue or push an issue that cannot be changed."
+      },
+      {
+        id: 18,
+        category: "One-Word & Idioms",
+        question: 'Meaning of the idiom "A Pyrrhic victory".',
+        options: [
+          "An easy and decisive win",
+          "A victory won at too great a cost",
+          "A surprise triumph by an underdog",
+          "A win achieved through deceit"
+        ],
+        correct: 1,
+        explanation: "Such a victory inflicts such heavy losses on the victor that it feels like defeat."
+      },
+      {
+        id: 19,
+        category: "One-Word & Idioms",
+        question: 'Meaning of the idiom "To let the cat out of the bag".',
+        options: [
+          "To free someone from trouble",
+          "To accidentally reveal a secret",
+          "To create unnecessary panic",
+          "To abandon a plan"
+        ],
+        correct: 1,
+        explanation: "It means disclosing a secret, usually unintentionally."
+      },
+      {
+        id: 20,
+        category: "One-Word & Idioms",
+        question: 'Meaning of the idiom "At sixes and sevens".',
+        options: [
+          "In complete harmony",
+          "In a state of confusion or disarray",
+          "At the peak of success",
+          "In deep financial debt"
+        ],
+        correct: 1,
+        explanation: '"At sixes and sevens" means disorganised or confused.'
+      },
+
+      // === SECTION 3: GRAMMAR & ERROR SPOTTING (Q21–Q30) ===
+      {
+        id: 21,
+        category: "Grammar & Error Spotting",
+        question: "Spot the error: One of the most effective ways (a)/ to improve your vocabulary (b)/ are to read quality newspapers daily. (c)/ No error (d)",
+        options: ["a", "b", "c", "d"],
+        correct: 2,
+        explanation: 'The subject is "One" (singular), so "are" should be "is".'
+      },
+      {
+        id: 22,
+        category: "Grammar & Error Spotting",
+        question: "Spot the error: Scarcely had the chief guest arrived (a)/ than the audience stood up (b)/ to applaud him warmly. (c)/ No error (d)",
+        options: ["a", "b", "c", "d"],
+        correct: 1,
+        explanation: '"Scarcely" is paired with "when", not "than".'
+      },
+      {
+        id: 23,
+        category: "Grammar & Error Spotting",
+        question: "Spot the error: The committee has divided (a)/ in its opinions regarding (b)/ the proposed policy amendment. (c)/ No error (d)",
+        options: ["a", "b", "c", "d"],
+        correct: 0,
+        explanation: 'When a collective noun acts as divided individuals, use a plural verb and pronoun: "have divided in their opinions".'
+      },
+      {
+        id: 24,
+        category: "Grammar & Error Spotting",
+        question: "Spot the error: He is senior than me (a)/ by three years (b)/ in the accounts department. (c)/ No error (d)",
+        options: ["a", "b", "c", "d"],
+        correct: 0,
+        explanation: 'Adjectives ending in -ior (senior, junior, superior) take "to", not "than".'
+      },
+      {
+        id: 25,
+        category: "Grammar & Error Spotting",
+        question: "Spot the error: Unless you do not work hard, (a)/ you will not clear (b)/ the written examination. (c)/ No error (d)",
+        options: ["a", "b", "c", "d"],
+        correct: 0,
+        explanation: '"Unless" is already negative; remove "do not" to make it "Unless you work hard".'
+      },
+      {
+        id: 26,
+        category: "Grammar & Error Spotting",
+        question: "Fill in the blank: The manager insisted ______ the report before noon.",
+        options: ["to submit", "on submitting", "for submit", "at submitting"],
+        correct: 1,
+        explanation: '"Insist" takes the preposition "on" followed by a gerund (-ing form).'
+      },
+      {
+        id: 27,
+        category: "Grammar & Error Spotting",
+        question: "Fill in the blank: If she ______ harder last year, she would have passed the exam.",
+        options: ["studied", "had studied", "studies", "would study"],
+        correct: 1,
+        explanation: "Third conditional structure: If + past perfect, would have + past participle."
+      },
+      {
+        id: 28,
+        category: "Grammar & Error Spotting",
+        question: "Fill in the blank: Each of the candidates ______ required to carry a valid photo ID.",
+        options: ["are", "were", "is", "have been"],
+        correct: 2,
+        explanation: '"Each" is singular and takes a singular verb ("is").'
+      },
+      {
+        id: 29,
+        category: "Grammar & Error Spotting",
+        question: "Fill in the blank: The new policy is aimed at ______ corruption in public offices.",
+        options: ["curb", "curbing", "to curb", "curbed"],
+        correct: 1,
+        explanation: '"Aimed at" is followed by a gerund ("curbing").'
+      },
+      {
+        id: 30,
+        category: "Grammar & Error Spotting",
+        question: "Fill in the blank: No sooner did the bell ring ______ the students rushed out of the hall.",
+        options: ["when", "then", "than", "while"],
+        correct: 2,
+        explanation: '"No sooner" is always paired with "than".'
+      },
+
+      // === SECTION 4: PQRS & TRANSFORMATION (Q31–Q40) ===
+      {
+        id: 31,
+        category: "PQRS & Transformation",
+        question: 'Arrange P, Q, R, S: Fixed start: "Modern urban planning"\n\nP: rather than merely expanding road networks\nQ: must prioritise walkable neighbourhoods\nR: and reliable public transport systems\nS: to reduce congestion and carbon emissions.',
+        options: ["QPRS", "QRPS", "PRQS", "PQRS"],
+        correct: 1,
+        explanation: '"Modern urban planning must prioritise walkable neighbourhoods and reliable public transport systems rather than merely expanding road networks to reduce congestion and carbon emissions."'
+      },
+      {
+        id: 32,
+        category: "PQRS & Transformation",
+        question: 'Arrange P, Q, R, S: Fixed start: "Despite rapid digitalisation,"\n\nP: still rely on paper-based workflows\nQ: many small businesses across the country\nR: because they lack the technical expertise\nS: to integrate automated software solutions.',
+        options: ["QPRS", "PQRS", "QRPS", "PRSQ"],
+        correct: 0,
+        explanation: '"Despite rapid digitalisation, many small businesses across the country still rely on paper-based workflows because they lack the technical expertise to integrate automated software solutions."'
+      },
+      {
+        id: 33,
+        category: "PQRS & Transformation",
+        question: 'Arrange P, Q, R, S: Fixed start: "A balanced diet"\n\nP: that protect the body against\nQ: supplies essential vitamins and minerals\nR: chronic illnesses and strengthen\nS: the immune system over time.',
+        options: ["QPRS", "QRPS", "PQRS", "PRQS"],
+        correct: 0,
+        explanation: '"A balanced diet supplies essential vitamins and minerals that protect the body against chronic illnesses and strengthen the immune system over time."'
+      },
+      {
+        id: 34,
+        category: "PQRS & Transformation",
+        question: 'Arrange P, Q, R, S: Fixed start: "When communicating under pressure,"\n\nP: helps prevent misunderstandings\nQ: speaking clearly and concisely\nR: and allows teams to execute\nS: critical tasks without delay.',
+        options: ["QPRS", "PQRS", "QRPS", "RPSQ"],
+        correct: 0,
+        explanation: '"When communicating under pressure, speaking clearly and concisely helps prevent misunderstandings and allows teams to execute critical tasks without delay."'
+      },
+      {
+        id: 35,
+        category: "PQRS & Transformation",
+        question: 'Arrange P, Q, R, S: Fixed start: "Renewable energy sources"\n\nP: such as solar and wind power\nQ: are becoming increasingly affordable\nR: as battery storage technology matures\nS: and manufacturing scales up globally.',
+        options: ["PQRS", "QPRS", "PRQS", "QRPS"],
+        correct: 0,
+        explanation: '"Renewable energy sources such as solar and wind power are becoming increasingly affordable as battery storage technology matures and manufacturing scales up globally."'
+      },
+      {
+        id: 36,
+        category: "PQRS & Transformation",
+        question: 'Complex to Simple transformation: "Although he was exhausted after the long journey, he attended the evening briefing."',
+        options: [
+          "He was exhausted after the long journey, so he attended the evening briefing.",
+          "Despite his exhaustion after the long journey, he attended the evening briefing.",
+          "Because he was exhausted, he did not attend the evening briefing.",
+          "Being exhausted after the long journey, he skipped the briefing."
+        ],
+        correct: 1,
+        explanation: 'Replaces the concessive clause ("Although he was exhausted") with the prepositional phrase ("Despite his exhaustion").'
+      },
+      {
+        id: 37,
+        category: "PQRS & Transformation",
+        question: 'Complex to Simple transformation: "Because the runway visibility dropped sharply, all flights were delayed."',
+        options: [
+          "All flights were delayed due to a sharp drop in runway visibility.",
+          "The runway visibility dropped sharply and flights were delayed.",
+          "Although runway visibility dropped sharply, all flights were delayed.",
+          "Flights were delayed so that visibility could improve."
+        ],
+        correct: 0,
+        explanation: 'Converts the subordinate clause of reason into the simple phrase "due to a sharp drop in runway visibility".'
+      },
+      {
+        id: 38,
+        category: "PQRS & Transformation",
+        question: 'Complex to Simple transformation: "When the results were announced, the candidates cheered loudly."',
+        options: [
+          "The results were announced, and the candidates cheered loudly.",
+          "On the announcement of the results, the candidates cheered loudly.",
+          "Since the results were announced, the candidates cheered.",
+          "The candidates cheered loudly because of the results were announced."
+        ],
+        correct: 1,
+        explanation: 'Converts the time clause into a single prepositional phrase ("On the announcement of the results").'
+      },
+      {
+        id: 39,
+        category: "PQRS & Transformation",
+        question: 'Complex to Simple transformation: "He worked diligently so that he could secure a merit scholarship."',
+        options: [
+          "He worked diligently to secure a merit scholarship.",
+          "He worked diligently and secured a merit scholarship.",
+          "He secured a merit scholarship because he worked diligently.",
+          "Working diligently, a merit scholarship was secured."
+        ],
+        correct: 0,
+        explanation: 'Uses the infinitive of purpose ("to secure") to form a simple sentence.'
+      },
+      {
+        id: 40,
+        category: "PQRS & Transformation",
+        question: 'Complex to Simple transformation: "Though the proposal had several flaws, the board approved it."',
+        options: [
+          "The proposal had several flaws, yet the board approved it.",
+          "In spite of its several flaws, the board approved the proposal.",
+          "The board approved the proposal because it had flaws.",
+          "Having several flaws, the board approved the proposal."
+        ],
+        correct: 1,
+        explanation: 'Converts the concessive clause into the simple prepositional phrase "In spite of its several flaws".'
+      },
+
+      // === SECTION 5: CLOZE & RC (Q41–Q50) ===
+      {
+        id: 41,
+        category: "Cloze & RC",
+        passageKey: "cloze1",
+        question: "Blank (41):",
+        options: ["foster", "erode", "conceal", "defer"],
+        correct: 0,
+        explanation: '"Foster trust" means to encourage or promote the development of trust.'
+      },
+      {
+        id: 42,
+        category: "Cloze & RC",
+        passageKey: "cloze1",
+        question: "Blank (42):",
+        options: ["dismantle", "cultivate", "abandon", "obstruct"],
+        correct: 1,
+        explanation: '"Cultivate a culture" fits naturally with building positive workplace habits.'
+      },
+      {
+        id: 43,
+        category: "Cloze & RC",
+        passageKey: "cloze1",
+        question: "Blank (43):",
+        options: ["amplify", "stifle", "inspire", "expedite"],
+        correct: 1,
+        explanation: '"Stifle" means to suppress or restrain creativity.'
+      },
+      {
+        id: 44,
+        category: "Cloze & RC",
+        passageKey: "cloze1",
+        question: "Blank (44):",
+        options: ["redundant", "indispensable", "trivial", "optional"],
+        correct: 1,
+        explanation: '"Indispensable" means absolutely necessary.'
+      },
+      {
+        id: 45,
+        category: "Cloze & RC",
+        passageKey: "cloze1",
+        question: "Blank (45):",
+        options: ["grievances", "objectives", "distractions", "liabilities"],
+        correct: 1,
+        explanation: 'Teams stay aligned toward shared "objectives" (goals).'
+      },
+      {
+        id: 46,
+        category: "Cloze & RC",
+        passageKey: "rc1",
+        question: 'According to the passage, why are urban green spaces considered "vital infrastructure"?',
+        options: [
+          "They increase real estate prices significantly.",
+          "They help regulate temperature, absorb rainwater, and support mental well-being.",
+          "They completely replace the need for drainage systems.",
+          "They are mainly intended for decorative tourism."
+        ],
+        correct: 1,
+        explanation: "The passage highlights cooling, flood mitigation, and stress reduction as key functional benefits."
+      },
+      {
+        id: 47,
+        category: "Cloze & RC",
+        passageKey: "rc1",
+        question: 'How do tree canopies reduce the "urban heat island" effect?',
+        options: [
+          "By reflecting sunlight using concrete surfaces",
+          "By providing shade and releasing moisture into the air",
+          "By blocking monsoon winds from entering cities",
+          "By increasing traffic movement under trees"
+        ],
+        correct: 1,
+        explanation: "Stated directly in sentence 3 of the passage."
+      },
+      {
+        id: 48,
+        category: "Cloze & RC",
+        passageKey: "rc1",
+        question: "What role does vegetated soil play during intense monsoons?",
+        options: [
+          "It accelerates water runoff onto roads.",
+          "It absorbs rainwater and lowers flash flood risk.",
+          "It causes waterlogging in parks.",
+          "It stops trees from releasing moisture."
+        ],
+        correct: 1,
+        explanation: "Stated directly in sentence 4 of the passage."
+      },
+      {
+        id: 49,
+        category: "Cloze & RC",
+        passageKey: "rc1",
+        question: "Which of the following is NOT mentioned as a benefit of urban green spaces in the passage?",
+        options: [
+          "Lower stress levels",
+          "Improved cognitive focus",
+          "Reduced industrial air pollution fines",
+          "Mitigating flash flood risks"
+        ],
+        correct: 2,
+        explanation: "Industrial air pollution fines are not mentioned anywhere in the passage."
+      },
+      {
+        id: 50,
+        category: "Cloze & RC",
+        passageKey: "rc1",
+        question: "Assertion (A): Preserving green corridors is essential for rapidly expanding cities.\nReason (R): Urban green spaces contribute solely to the visual beauty of neighbourhoods.",
+        options: [
+          "Both A and R are true, and R is the correct explanation of A.",
+          "Both A and R are true, but R is not the correct explanation of A.",
+          "A is true, but R is false.",
+          "A is false, but R is true."
+        ],
+        correct: 2,
+        explanation: "The passage explicitly states green spaces are essential, and rejects the idea that they are merely aesthetic luxuries."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let currentIndex = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let visited = new Array(QUESTIONS.length).fill(false);
+    let marked = new Array(QUESTIONS.length).fill(false);
+    let paletteVisible = true;
+    let elapsedSeconds = 0;
+    let elapsedVisible = true;
+    let elapsedInterval = null;
+    let reviewFilter = "all";
+    let testSubmitted = false;
+
+    function formatTime(totalSec) {
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const secs = String(totalSec % 60).padStart(2, "0");
+      if (hrs > 0) {
+        return `${String(hrs).padStart(2, "0")}:${mins}:${secs}`;
+      }
+      return `${mins}:${secs}`;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function initTest() {
+      visited[0] = true;
+      startElapsedTimer();
+      renderQuestion();
+      renderPalette();
+      updateSectionTabs();
+    }
+
+    function startElapsedTimer() {
+      if (elapsedInterval) clearInterval(elapsedInterval);
+      elapsedSeconds = 0;
+      updateElapsedText();
+      elapsedInterval = setInterval(() => {
+        if (!testSubmitted) {
+          elapsedSeconds++;
+          updateElapsedText();
+        }
+      }, 1000);
+    }
+
+    function updateElapsedText() {
+      const el = document.getElementById("elapsed-display");
+      if (el) el.textContent = `Elapsed: ${formatTime(elapsedSeconds)}`;
+    }
+
+    function toggleElapsed() {
+      elapsedVisible = !elapsedVisible;
+      const el = document.getElementById("elapsed-display");
+      const btn = document.getElementById("toggle-elapsed-btn");
+      if (elapsedVisible) {
+        el.classList.remove("hidden");
+        btn.textContent = "Hide";
+      } else {
+        el.classList.add("hidden");
+        btn.textContent = "Show Timer";
+      }
+    }
+
+    function togglePalette() {
+      paletteVisible = !paletteVisible;
+      const sidebar = document.getElementById("palette-sidebar");
+      const txt = document.getElementById("toggle-palette-text");
+      if (paletteVisible) {
+        sidebar.classList.remove("hidden");
+        txt.textContent = "Hide Palette";
+      } else {
+        sidebar.classList.add("hidden");
+        txt.textContent = "Show Palette";
+      }
+    }
+
+    function jumpToSection(startIndex) {
+      currentIndex = startIndex;
+      visited[startIndex] = true;
+      renderQuestion();
+      renderPalette();
+      updateSectionTabs();
+    }
+
+    function updateSectionTabs() {
+      const tabs = document.querySelectorAll(".sec-tab");
+      tabs.forEach(tab => {
+        const start = Number(tab.getAttribute("data-start"));
+        const end = Number(tab.getAttribute("data-end"));
+        if (currentIndex >= start && currentIndex <= end) {
+          tab.className = "sec-tab px-3 py-1.5 rounded-md text-xs font-bold bg-[#0b4f8c] text-white shadow-sm transition whitespace-nowrap";
+        } else {
+          tab.className = "sec-tab px-3 py-1.5 rounded-md text-xs font-semibold bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#0b4f8c] border border-slate-200 transition whitespace-nowrap";
+        }
+      });
+    }
+
+    function getStatus(index) {
+      if (!visited[index]) return "not-visited";
+      const hasAns = answers[index] !== null;
+      const isMarked = marked[index];
+      if (hasAns && isMarked) return "answered-marked";
+      if (isMarked) return "marked";
+      if (hasAns) return "answered";
+      return "not-answered";
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      document.getElementById("question-number-label").textContent = `Question No. ${q.id}`;
+      document.getElementById("question-category-badge").textContent = q.category;
+
+      const passageBox = document.getElementById("passage-container");
+      if (q.passageKey && PASSAGES[q.passageKey]) {
+        document.getElementById("passage-title").textContent = PASSAGES[q.passageKey].title;
+        document.getElementById("passage-text").textContent = PASSAGES[q.passageKey].text;
+        passageBox.classList.remove("hidden");
+      } else {
+        passageBox.classList.add("hidden");
+      }
+
+      document.getElementById("question-text").textContent = q.question;
+
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+
+      q.options.forEach((opt, i) => {
+        const isSelected = answers[currentIndex] === i;
+        const label = document.createElement("label");
+        label.className = `option-card flex items-start gap-3 p-3.5 sm:p-4 rounded-lg border cursor-pointer select-none ${
+          isSelected ? "selected" : "bg-white border-slate-300"
+        }`;
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `q-${q.id}`;
+        radio.value = i;
+        radio.checked = isSelected;
+        radio.className = "mt-1 w-4 h-4 accent-[#0b4f8c] flex-shrink-0 cursor-pointer";
+        radio.addEventListener("change", () => {
+          answers[currentIndex] = i;
+          visited[currentIndex] = true;
+          renderQuestion();
+          renderPalette();
+        });
+
+        const badge = document.createElement("span");
+        badge.className = `w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5 ${
+          isSelected
+            ? "bg-[#0b4f8c] text-white"
+            : "bg-slate-100 text-slate-700 border border-slate-300"
+        }`;
+        badge.textContent = LETTERS[i];
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "text-sm sm:text-base text-slate-800 leading-snug";
+        textSpan.textContent = opt;
+
+        label.appendChild(radio);
+        label.appendChild(badge);
+        label.appendChild(textSpan);
+        container.appendChild(label);
+      });
+
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      const saveBtn = document.getElementById("save-next-btn");
+      saveBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "Save" : "Save & Next";
+      updateSectionTabs();
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("palette-grid");
+      grid.innerHTML = "";
+
+      let counts = {
+        answered: 0,
+        "not-answered": 0,
+        "not-visited": 0,
+        marked: 0,
+        "answered-marked": 0
+      };
+
+      QUESTIONS.forEach((q, idx) => {
+        const status = getStatus(idx);
+        counts[status]++;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.id;
+        btn.className = `palette-btn status-${status} ${idx === currentIndex ? "current-q" : ""}`;
+        btn.setAttribute("aria-label", `Go to question ${q.id}`);
+        btn.addEventListener("click", () => {
+          currentIndex = idx;
+          visited[idx] = true;
+          renderQuestion();
+          renderPalette();
+        });
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("count-answered").textContent = counts.answered;
+      document.getElementById("count-not-answered").textContent = counts["not-answered"];
+      document.getElementById("count-not-visited").textContent = counts["not-visited"];
+      document.getElementById("count-marked").textContent = counts.marked;
+      document.getElementById("count-answered-marked").textContent = counts["answered-marked"];
+    }
+
+    function goPrevious() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        visited[currentIndex] = true;
+        renderQuestion();
+        renderPalette();
+      }
+    }
+
+    function saveAndNext() {
+      visited[currentIndex] = true;
+      marked[currentIndex] = false;
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        visited[currentIndex] = true;
+      }
+      renderQuestion();
+      renderPalette();
+    }
+
+    function markForReviewAndNext() {
+      visited[currentIndex] = true;
+      marked[currentIndex] = true;
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        visited[currentIndex] = true;
+      }
+      renderQuestion();
+      renderPalette();
+    }
+
+    function clearResponse() {
+      answers[currentIndex] = null;
+      marked[currentIndex] = false;
+      renderQuestion();
+      renderPalette();
+    }
+
+    function openInstructionsModal() {
+      document.getElementById("instructions-modal").classList.remove("hidden");
+    }
+    function closeInstructionsModal() {
+      document.getElementById("instructions-modal").classList.add("hidden");
+    }
+
+    function openSubmitModal() {
+      let answeredCount = 0;
+      let notAnsweredCount = 0;
+      let markedCount = 0;
+      let notVisitedCount = 0;
+
+      QUESTIONS.forEach((_, idx) => {
+        const st = getStatus(idx);
+        if (st === "answered" || st === "answered-marked") answeredCount++;
+        else if (st === "not-answered") notAnsweredCount++;
+        else if (st === "not-visited") notVisitedCount++;
+        if (marked[idx]) markedCount++;
+      });
+
+      document.getElementById("modal-answered").textContent = answeredCount;
+      document.getElementById("modal-not-answered").textContent = notAnsweredCount;
+      document.getElementById("modal-marked").textContent = markedCount;
+      document.getElementById("modal-not-visited").textContent = notVisitedCount;
+
+      document.getElementById("submit-modal").classList.remove("hidden");
+    }
+    function closeSubmitModal() {
+      document.getElementById("submit-modal").classList.add("hidden");
+    }
+
+    function confirmSubmit() {
+      closeSubmitModal();
+      testSubmitted = true;
+      if (elapsedInterval) clearInterval(elapsedInterval);
+      renderScorecard();
+    }
+
+    function renderScorecard() {
+      document.getElementById("test-view").classList.add("hidden");
+      document.getElementById("section-tabs-bar").classList.add("hidden");
+      document.getElementById("result-view").classList.remove("hidden");
+      document.getElementById("toggle-palette-btn").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      let correct = 0;
+      let incorrect = 0;
+      let unattempted = 0;
+      const catStats = {
+        "Vocabulary": { total: 0, correct: 0, incorrect: 0, unattempted: 0 },
+        "One-Word & Idioms": { total: 0, correct: 0, incorrect: 0, unattempted: 0 },
+        "Grammar & Error Spotting": { total: 0, correct: 0, incorrect: 0, unattempted: 0 },
+        "PQRS & Transformation": { total: 0, correct: 0, incorrect: 0, unattempted: 0 },
+        "Cloze & RC": { total: 0, correct: 0, incorrect: 0, unattempted: 0 }
+      };
+
+      QUESTIONS.forEach((q, i) => {
+        catStats[q.category].total++;
+        if (answers[i] === null) {
+          unattempted++;
+          catStats[q.category].unattempted++;
+        } else if (answers[i] === q.correct) {
+          correct++;
+          catStats[q.category].correct++;
+        } else {
+          incorrect++;
+          catStats[q.category].incorrect++;
+        }
+      });
+
+      const attempted = correct + incorrect;
+      const totalScore = correct * 3 - incorrect * 1;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      document.getElementById("res-score").textContent = `${totalScore} / 150`;
+      document.getElementById("res-attempted").textContent = attempted;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-incorrect").textContent = incorrect;
+      document.getElementById("res-unattempted").textContent = unattempted;
+      document.getElementById("res-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("res-time").textContent = formatTime(elapsedSeconds);
+
+      const tbody = document.getElementById("category-breakdown-body");
+      tbody.innerHTML = "";
+      Object.entries(catStats).forEach(([cat, st]) => {
+        const score = st.correct * 3 - st.incorrect;
+        const maxScore = st.total * 3;
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50 transition";
+        tr.innerHTML = `
+          <td class="px-4 py-2.5 font-semibold text-slate-800">${escapeHtml(cat)}</td>
+          <td class="px-3 py-2.5 text-center text-slate-700 font-medium">${st.total}</td>
+          <td class="px-3 py-2.5 text-center text-emerald-700 font-bold">${st.correct}</td>
+          <td class="px-3 py-2.5 text-center text-rose-700 font-bold">${st.incorrect}</td>
+          <td class="px-3 py-2.5 text-center text-slate-500 font-medium">${st.unattempted}</td>
+          <td class="px-3 py-2.5 text-center font-bold text-[#0b4f8c]">${score} / ${maxScore}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      reviewFilter = "all";
+      updateFilterButtons();
+      renderReviewList();
+    }
+
+    function setReviewFilter(filter) {
+      reviewFilter = filter;
+      updateFilterButtons();
+      renderReviewList();
+    }
+
+    function updateFilterButtons() {
+      const buttons = document.querySelectorAll("#review-filters .filter-btn");
+      buttons.forEach(btn => {
+        const f = btn.getAttribute("data-filter");
+        if (f === reviewFilter) {
+          btn.className = "filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[#0b4f8c] text-white transition";
+        } else if (f === "correct") {
+          btn.className = "filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-emerald-700 border border-emerald-300 hover:bg-emerald-50 transition";
+        } else if (f === "incorrect") {
+          btn.className = "filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-rose-700 border border-rose-300 hover:bg-rose-50 transition";
+        } else {
+          btn.className = "filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition";
+        }
+      });
+    }
+
+    function renderReviewList() {
+      const list = document.getElementById("review-list");
+      list.innerHTML = "";
+
+      const filtered = QUESTIONS.map((q, idx) => ({ q, idx, userAns: answers[idx] })).filter(item => {
+        if (reviewFilter === "correct") return item.userAns === item.q.correct;
+        if (reviewFilter === "incorrect") return item.userAns !== null && item.userAns !== item.q.correct;
+        if (reviewFilter === "unattempted") return item.userAns === null;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="p-8 text-center text-sm text-slate-500 font-medium">No questions match this filter.</div>`;
+        return;
+      }
+
+      filtered.forEach(({ q, userAns }) => {
+        const isCorrect = userAns === q.correct;
+        const isUnattempted = userAns === null;
+
+        let statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-300">Unattempted (0)</span>`;
+        if (isCorrect) {
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">Correct (+3)</span>`;
+        } else if (!isUnattempted) {
+          statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300">Incorrect (-1)</span>`;
+        }
+
+        const item = document.createElement("div");
+        item.className = "p-4 sm:p-5 hover:bg-slate-50/70 transition";
+
+        const userText = isUnattempted
+          ? `<span class="text-slate-500 italic">Not Attempted</span>`
+          : `<span class="font-semibold ${isCorrect ? "text-emerald-700" : "text-rose-700"}">(${LETTERS[userAns]}) ${escapeHtml(q.options[userAns])}</span>`;
+
+        const correctText = `<span class="font-semibold text-emerald-700">(${LETTERS[q.correct]}) ${escapeHtml(q.options[q.correct])}</span>`;
+
+        const passageSnippet = (q.passageKey && PASSAGES[q.passageKey])
+          ? `<div class="text-xs text-slate-600 bg-blue-50/40 border border-blue-100 rounded px-3 py-1.5 mb-2"><strong class="text-[#0b4f8c]">${escapeHtml(PASSAGES[q.passageKey].title)}</strong></div>`
+          : "";
+
+        item.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-slate-900 text-sm">Q${q.id}.</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-[#0b4f8c] border border-blue-200">${escapeHtml(q.category)}</span>
+            </div>
+            ${statusBadge}
+          </div>
+          ${passageSnippet}
+          <p class="text-sm sm:text-base font-medium text-slate-800 whitespace-pre-line mb-3">${escapeHtml(q.question)}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm mb-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-md px-3 py-2">
+              <span class="text-slate-500 font-medium">Your Answer: </span>${userText}
+            </div>
+            <div class="bg-emerald-50/60 border border-emerald-200 rounded-md px-3 py-2">
+              <span class="text-slate-600 font-medium">Correct Answer: </span>${correctText}
+            </div>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-700 bg-blue-50/60 border border-blue-100 rounded-md px-3 py-2">
+            <strong class="text-[#0b4f8c]">Explanation:</strong> ${escapeHtml(q.explanation)}
+          </div>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    function retakeTest() {
+      currentIndex = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      visited = new Array(QUESTIONS.length).fill(false);
+      marked = new Array(QUESTIONS.length).fill(false);
+      visited[0] = true;
+      testSubmitted = false;
+
+      document.getElementById("result-view").classList.add("hidden");
+      document.getElementById("test-view").classList.remove("hidden");
+      document.getElementById("section-tabs-bar").classList.remove("hidden");
+      document.getElementById("toggle-palette-btn").classList.remove("hidden");
+
+      startElapsedTimer();
+      renderQuestion();
+      renderPalette();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.addEventListener("DOMContentLoaded", initTest);
+  </script>
+</body>
+</html>
